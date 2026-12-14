@@ -40,7 +40,7 @@ typedef struct {
     uint32_t w0q;       /* w0 as a phase step, 2^32 = 2 pi */
     int L;
     int repeat;
-    int Vl[58];
+    uint8_t Vl[58];     /* voiced 1, unvoiced 0 */
     int32_t Ml[58];     /* spectral amplitudes, Q6 */
     int32_t log2Ml[58]; /* Q12 */
     uint32_t PHIl[58];  /* phases, 2^32 = 2 pi */
