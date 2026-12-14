@@ -20,6 +20,7 @@ typedef struct {
     int e0;     /* bit errors corrected in c0 */
     int etotal; /* in c0..c6 */
     int bad;    /* a word with more errors than its code corrects (its decoding is a guess) */
+    int e4;     /* in c4 */
 } imbe_errors;
 
 /* 18 bytes -> 88 parameter bits */
@@ -101,6 +102,11 @@ typedef struct {
     int32_t noise_tail[IMBE_N]; /* Q4 */
     int32_t hp[2][4];           /* the two high-pass sections' x1 x2 y1 y2, Q8 */
     uint32_t rng;
+    /* error handling as TIA-102.BABA: error rate eR (Q24), local energy SE and amplitude threshold TM (the standard's
+       amplitude units, Ml / 64) */
+    int32_t err_rate;
+    int32_t energy;
+    int32_t amp_thr;
 } imbe_decoder;
 
 void imbe_dec_init(imbe_decoder *d);
